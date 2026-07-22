@@ -7,3 +7,4 @@
 # PlatformIO
 .pio/
 .vscode/
+wifi_credentials.h
