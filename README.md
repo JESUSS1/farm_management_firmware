@@ -10,3 +10,7 @@ Sistema de automatización avícola basado en ESP32, RS485 y Python.
 
 ## Objetivo
 Monitoreo y automatización de sensores, alimentadores y actuadores.
+
+## Requisito
+- Espressif ESP32 Dev Module
+- ESP32Servo==3.2.1 (libreria)
