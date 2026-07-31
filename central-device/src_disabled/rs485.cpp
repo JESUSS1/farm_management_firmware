@@ -1,16 +1,17 @@
 #include <Arduino.h>
 #include "config.h"
 #include "rs485.h"
+#include "wifi_manager.h"
+
+extern String g_deviceKey;
 
 HardwareSerial RS485Serial(2);
 
-// LOW = escuchar datos
 void rs485Recibir()
 {
     digitalWrite(RS485_DIR_PIN, LOW);
 }
 
-// HIGH = enviar datos
 void rs485Transmitir()
 {
     digitalWrite(RS485_DIR_PIN, HIGH);
@@ -24,7 +25,6 @@ void iniciarRS485()
     RS485Serial.begin(9600, SERIAL_8N1, RS485_RX_PIN, RS485_TX_PIN);
 }
 
-// Cambia a modo transmisión, envía mensaje y vuelve a recibir
 void enviarRS485(String mensaje)
 {
     rs485Transmitir();
@@ -37,18 +37,18 @@ void enviarRS485(String mensaje)
     rs485Recibir();
 }
 
-// Agrega DEVICE_ID al inicio de cada mensaje
 void enviarMensajeDispositivo(String mensaje)
 {
+    String deviceId = (g_deviceKey != "") ? g_deviceKey : DEVICE_ID;
     String mensajeFinal = "DEVICE:";
-    mensajeFinal += DEVICE_ID;
+    mensajeFinal += deviceId;
     mensajeFinal += ";";
     mensajeFinal += mensaje;
 
     enviarRS485(mensajeFinal);
+    enviarDatosAlServidor(mensajeFinal);
 }
 
-// Envía lecturas con formato estructurado
 void enviarLecturaSensor(String sensor, String variable, float valor, String unidad)
 {
     String mensaje = "SENSOR:";

@@ -1,0 +1,17 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define DEVICE_ID "esp32_A1_01"
+#define FIRMWARE_VERSION "1.0.0"
+
+#define CENTRAL_IP "192.168.0.112"
+
+#define WIFI_SSID "WIFI_CASA_2_2.4G"
+#define WIFI_PASSWORD "41416983"
+#define WIFI_TX_POWER WIFI_POWER_19_5dBm
+
+#define SERVICE_HOST "192.168.0.103"
+#define WIFI_SERVER_PORT 5000
+#define SENSOR_TCP_PORT 5001
+
+#endif

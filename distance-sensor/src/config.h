@@ -1,0 +1,19 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define FIRMWARE_VERSION "0.2.0"
+
+#define INTERVALO_DISTANCIA_MS 10000
+
+#define TRIG_PIN 1
+#define ECHO_PIN 3
+
+#define WIFI_TX_POWER WIFI_POWER_8_5dBm
+
+#define WIFI_SSID "WIFI_CASA_2_2.4G"
+#define WIFI_PASSWORD "41416983"
+
+#define CENTRAL_HOST "192.168.0.112"
+#define CENTRAL_PORT 5001
+
+#endif

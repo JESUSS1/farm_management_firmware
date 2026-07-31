@@ -4,6 +4,5 @@
 void iniciarHCSR04();
 float medirDistancia();
 void enviarLecturaDistancia();
-void enviarLecturaTemperatura();
 
 #endif

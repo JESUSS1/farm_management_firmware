@@ -1,7 +1,9 @@
 #include <Arduino.h>
 #include "config.h"
 #include "hcsr04.h"
-#include "rs485.h"
+#include "wifi_client.h"
+
+extern String g_deviceKey;
 
 void iniciarHCSR04()
 {
@@ -10,8 +12,6 @@ void iniciarHCSR04()
     digitalWrite(TRIG_PIN, LOW);
 }
 
-// Retorna distancia en cm.
-// Retorna -1 si no hubo respuesta.
 float medirDistancia()
 {
     digitalWrite(TRIG_PIN, LOW);
@@ -35,23 +35,24 @@ void enviarLecturaDistancia()
 {
     float distance = medirDistancia();
 
+    String trama = "CHILD_DEVICE:" + g_deviceKey + ";VARIABLE:distancia;";
+
     if (distance < 0)
     {
+        trama += "ERROR:sin_respuesta";
         Serial.println("Sin respuesta del sensor");
-        enviarMensajeDispositivo("SENSOR:hc_sr04_1;VARIABLE:distancia;ERROR:sin_respuesta");
     }
     else
     {
+        trama += "VALOR:";
+        trama += String(distance, 2);
+        trama += ";UNIDAD:cm;VERSION:";
+        trama += FIRMWARE_VERSION;
+
         Serial.print("Distancia: ");
         Serial.print(distance);
         Serial.println(" cm");
-
-        enviarLecturaSensor("hc_sr04_1", "distancia", distance, "cm");
     }
-}
 
-// Preparado para cuando agregues el DHT22
-void enviarLecturaTemperatura()
-{
-    // Pendiente: aquí se leerá temperatura/humedad real del DHT22.
+    enviarAlCentral(trama);
 }
